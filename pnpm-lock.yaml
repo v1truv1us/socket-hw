@@ -4,16 +4,9 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
-overrides:
-  scanner: link:../../Library/pnpm/global/5/node_modules/scanner
-
 importers:
 
   .:
-    dependencies:
-      scanner:
-        specifier: link:../../Library/pnpm/global/5/node_modules/scanner
-        version: link:../../Library/pnpm/global/5/node_modules/scanner
     devDependencies:
       '@types/node':
         specifier: ^24.10.1
