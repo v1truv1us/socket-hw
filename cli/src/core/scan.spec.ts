@@ -28,8 +28,6 @@ describe('core/scan: file-or-directory normalization', () => {
       // Pass a file path (package.json) instead of the directory
       const result = await scanPath(join(dir, 'package.json'), {
         includeDev: false,
-        validateLock: false,
-        refreshLock: false,
         concurrency: 1,
       });
 
