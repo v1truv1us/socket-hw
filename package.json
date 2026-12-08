@@ -34,8 +34,5 @@
       "pnpm exec prettier --write"
     ],
     "*.{json,yml,yaml,md,css,scss}": "pnpm exec prettier --write"
-  },
-  "dependencies": {
-    "scanner": "link:../../Library/pnpm/global/5/node_modules/scanner"
   }
 }
