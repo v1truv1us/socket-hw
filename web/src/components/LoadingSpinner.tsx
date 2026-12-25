@@ -16,28 +16,12 @@ const STAGES = {
   'finalizing': { name: 'Generating report...', percent: 95 }
 };
 
-type StageKey = keyof typeof STAGES;
-
 export function LoadingSpinner({ fileName, progress }: LoadingSpinnerProps) {
-  const [displayProgress, setDisplayProgress] = useState(0);
-  const [displayStage, setDisplayStage] = useState('detecting-ecosystem');
-
-  // Update progress display with smooth animation
-  useEffect(() => {
-    if (!progress) return;
-
-    const stage = progress.stage as StageKey;
-    setDisplayStage(stage);
-
-    // If we're in the scanning-packages stage, calculate progress based on deps scanned
-    if (stage === 'scanning-packages' && progress.depsScanned !== undefined && progress.totalDeps) {
-      const percent = 20 + (progress.depsScanned / progress.totalDeps) * 60; // 20-80%
-      setDisplayProgress(percent);
-    } else {
-      // Use the provided percent or stage default
-      setDisplayProgress(progress.percent || STAGES[stage]?.percent || 50);
-    }
-  }, [progress]);
+  const displayStage = progress?.stage ?? 'detecting-ecosystem';
+  const displayProgress = !progress ? 0 :
+    displayStage === 'scanning-packages' && progress.depsScanned !== undefined && progress.totalDeps
+      ? 20 + (progress.depsScanned / progress.totalDeps) * 60
+      : progress.percent || STAGES[displayStage]?.percent || 50;
 
   // Animate progress bar to current value
   const [animatedProgress, setAnimatedProgress] = useState(0);
@@ -59,7 +43,7 @@ export function LoadingSpinner({ fileName, progress }: LoadingSpinnerProps) {
     }, 16); // ~60fps
 
     return () => clearInterval(timer);
-  }, [displayProgress]);
+  }, [displayProgress, animatedProgress]);
 
   return (
     <div className="flex flex-col items-center gap-6 p-12" role="status" aria-live="polite">
@@ -81,7 +65,7 @@ export function LoadingSpinner({ fileName, progress }: LoadingSpinnerProps) {
             Scanning {fileName}...
           </p>
           <p className="text-sm text-gray-600 dark:text-gray-400 mt-2">
-            {STAGES[displayStage as StageKey]?.name || 'Processing...'}
+            {STAGES[displayStage]?.name || 'Processing...'}
             {progress?.depsScanned && progress?.totalDeps && (
               <span className="block mt-1">
                 Scanned {progress.depsScanned} of {progress.totalDeps} dependencies

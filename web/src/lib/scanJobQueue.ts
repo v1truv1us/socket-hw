@@ -146,7 +146,6 @@ export async function processScanFile(
       // Run scan
       const result = await scanPath(tempPath, {
         includeDev: true,
-        validateLock: false,
       });
 
       // Complete the job in progress tracking
@@ -215,7 +214,6 @@ export async function processScanPath(
       // Run scan
       const result = await scanPath(resolvedPath, {
         includeDev: true,
-        validateLock: false,
       });
 
       // Complete the job in progress tracking
@@ -335,7 +333,6 @@ export async function processScanDirectory(
       // Run scan
       const result = await scanPath(scanDir, {
         includeDev: true,
-        validateLock: false,
       });
 
       // Complete the job in progress tracking

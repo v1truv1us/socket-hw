@@ -148,7 +148,7 @@ describe('ScanResults Component', () => {
             {
               id: 'CVE-001',
               source: 'osv',
-              severity: undefined as any,
+              severity: 'LOW',
               summary: 'Unknown severity',
               references: [],
             },
@@ -158,6 +158,8 @@ describe('ScanResults Component', () => {
         detection: mockDetection,
       };
 
+      // Simulate a partial response from the advisory provider.
+      Reflect.deleteProperty(mockResult.advisoriesByPackage['pkg1@1.0.0'][0], 'severity');
       render(<ScanResults result={mockResult} fileName="package.json" />);
 
       // Should have Unknown severity in breakdown
