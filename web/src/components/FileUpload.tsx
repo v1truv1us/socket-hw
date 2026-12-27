@@ -128,7 +128,7 @@ export function FileUpload({ onUpload, onPathSubmit, isScanning }: FileUploadPro
             console.log(`[FileUpload] Read ${dirFiles.length} files from directory:`, entry.name);
             console.log('[FileUpload] Sample files:', dirFiles.slice(0, 3).map(f => ({
               name: f.name,
-              webkitRelativePath: (f as any).webkitRelativePath,
+              webkitRelativePath: f.webkitRelativePath,
               size: f.size
             })));
 
@@ -294,7 +294,7 @@ export function FileUpload({ onUpload, onPathSubmit, isScanning }: FileUploadPro
           <input
             ref={dirInputRef}
             type="file"
-            {...({ webkitdirectory: '' } as any)}
+            {...{ webkitdirectory: '' }}
             onChange={handleDirectoryInputChange}
             disabled={isScanning}
             className="hidden"

@@ -11,6 +11,9 @@
  */
 
 import { NextRequest, NextResponse } from 'next/server';
+import type { ProgressUpdate } from '@/types';
+
+type ProgressDetails = Pick<ProgressUpdate, 'depsScanned' | 'totalDeps'>;
 
 // Store active scan progress by job ID
 // In production, this would be Redis or a database
@@ -28,7 +31,7 @@ const scanProgress = new Map<string, {
  * Register a job for progress tracking
  */
 export function registerProgressJob(jobId: string): {
-  updateProgress: (stage: string, percent: number, message: string, details?: any) => void;
+  updateProgress: (stage: string, percent: number, message: string, details?: ProgressDetails) => void;
   completeJob: () => void;
 } {
   const subscribers = new Set<(data: string) => void>();
@@ -53,7 +56,7 @@ export function registerProgressJob(jobId: string): {
   scheduleCleanup();
 
   return {
-    updateProgress: (stage: string, percent: number, message: string, details?: any) => {
+    updateProgress: (stage: string, percent: number, message: string, details?: ProgressDetails) => {
       const job = scanProgress.get(jobId);
       if (job) {
         job.stage = stage;

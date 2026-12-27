@@ -1,4 +1,4 @@
-import { expect, afterEach, vi } from 'vitest';
+import { afterEach, vi } from 'vitest';
 import { cleanup } from '@testing-library/react';
 import '@testing-library/jest-dom';
 
@@ -8,7 +8,7 @@ afterEach(() => {
 });
 
 // Mock EventSource for client-side tests
-global.EventSource = class {
+vi.stubGlobal('EventSource', class {
   url: string;
   addEventListener = vi.fn();
   removeEventListener = vi.fn();
@@ -24,4 +24,4 @@ global.EventSource = class {
   constructor(url: string) {
     this.url = url;
   }
-} as any;
+});

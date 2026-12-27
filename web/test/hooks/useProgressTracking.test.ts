@@ -3,34 +3,31 @@ import { renderHook, waitFor, act } from '@testing-library/react';
 import { useProgressTracking } from '../../src/hooks/useProgressTracking';
 
 describe('useProgressTracking Hook', () => {
-  let eventSourceInstance: any;
-  let mockEventSourceClass: any;
+  class MockEventSource {
+    static OPEN = 1;
+    static CLOSED = 2;
+    readyState = 1;
+    OPEN = 1;
+    CLOSED = 2;
+    close = vi.fn();
+    addEventListener = vi.fn();
+    removeEventListener = vi.fn();
+    onopen!: () => void;
+    onmessage!: (event: { data: string }) => void;
+    onerror!: (event: { target: MockEventSource }) => void;
+    constructor(public url: string) {}
+  }
+  let eventSourceInstance: MockEventSource;
+  const mockEventSourceClass = Object.assign(vi.fn(function (url: string) {
+    eventSourceInstance = new MockEventSource(url);
+    return eventSourceInstance;
+  }), { OPEN: MockEventSource.OPEN, CLOSED: MockEventSource.CLOSED });
 
   beforeEach(() => {
     // Reset all mocks
     vi.clearAllMocks();
 
-    // Create a mock EventSource class that we can spy on
-    mockEventSourceClass = vi.fn(function (this: any, url: string) {
-      this.url = url;
-      this.onopen = null;
-      this.onmessage = null;
-      this.onerror = null;
-      this.close = vi.fn();
-      this.readyState = 1; // OPEN
-      this.OPEN = 1;
-      this.CLOSED = 2;
-      this.addEventListener = vi.fn();
-      this.removeEventListener = vi.fn();
-
-      // Store the instance so tests can access it
-      eventSourceInstance = this;
-    });
-
-    mockEventSourceClass.OPEN = 1;
-    mockEventSourceClass.CLOSED = 2;
-
-    global.EventSource = mockEventSourceClass as any;
+    vi.stubGlobal('EventSource', mockEventSourceClass);
   });
 
   afterEach(() => {
